@@ -208,13 +208,14 @@
     }
 
 
-    /* A link at the start of the first paragraph is styled as a title. This also applies to the first course. */
-    article p:first-child > a:first-child:not(:empty) {
-      font: 25px/1.25 Georgia;
-      display: block;
-      text-decoration: none;
-      margin-bottom: 8px;
-    }
+    /* Apply this style only to publication and PhD thesis titles */
+#research article p:first-child > a:first-child,
+#thesis article p:first-child > a:first-child {
+    font: 25px/1.25 Georgia;
+    display: block;
+    text-decoration: none;
+    margin-bottom: 8px;
+}
 
     article p:first-child > a:first-child:hover {
       text-decoration: underline;
