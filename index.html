@@ -2,12 +2,6 @@
 <html lang="en">
 
 <!--
-  EDITING YOUR WEBSITE
-
-  Open index.html in a text editor. Use Ctrl+F to find a heading below.
-  On Windows, save with Ctrl+S and refresh the browser with Ctrl+R.
-  Keep a backup before editing. Save as UTF-8 so accents and arrows display correctly.
-
   DESIGN    Colours, fonts, portrait size, spacing and phone layout
   MENU      Navigation and CV link
   PROFILE   Photograph, name, affiliations, research interests and email
@@ -17,10 +11,6 @@
   TEACHING  Courses and teaching experience
   TALKS     Recent presentations
   EVENTS    Activities
-
-  To edit wording, change the text between tags. For example, in
-  <p>My new paragraph.</p> the opening and closing tags mark a paragraph.
-  Notes like this one are invisible on the page but visible in the source.
 -->
 
 <head>
@@ -28,29 +18,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- This title appears on the browser tab. -->
-  <title>Margherita Harris | Philosophy of Science</title>
+  <title>Margherita Harris</title>
 
   <style>
-    /* ===== DESIGN | Main settings =====
-       Change the value after the colon. Keep the semicolon at the end.
-       px means pixels. Larger numbers make sizes or spaces bigger.
-       A colour starts with #. Change it here to update all its uses below.
-       The browser substitutes the chosen value wherever you see var(...). */
+
+    /* =====================================================
+       DESIGN | Main settings
+       ===================================================== */
 
     :root {
       --pink: #f3e7f0;          /* Page background and menu lettering */
       --green: #103f36;         /* Main text and menu background */
       --frame: #d6a5bd;         /* Portrait border colour */
-      --portrait-width: 260px;  /* Desktop photo including its frame */
-      --portrait-border: 2px;   /* Use 1px for a finer line */
-      --portrait-gap: 5px;      /* Space between photo and border */
+      --portrait-width: 260px;  /* Width of your photograph */
+      --portrait-border: 2px;   /* Thickness of the pink border */
+      --portrait-gap: 5px;      /* Space between photograph and border */
       --page-width: 1100px;     /* Maximum width on a large screen */
       --bio-size: 19px;         /* Both introduction paragraphs */
       --heading-size: 42px;     /* Section titles on desktop */
     }
 
 
-    /* Page layout | Padding is space inside a border. Margin is space outside it. */
+    /* =====================================================
+       GENERAL PAGE LAYOUT
+       ===================================================== */
+
+    /* Padding is space inside a border.
+       Margin is space outside it. */
+
     * {
       box-sizing: border-box;
     }
@@ -59,7 +54,7 @@
       margin: 0;
       background: var(--pink);
       color: var(--green);
-      font: 17px/1.6 Arial,sans-serif;
+      font: 17px/1.6 Arial, sans-serif;
     }
 
     header {
@@ -68,7 +63,9 @@
     }
 
 
-    /* These areas use 86% of the window until they reach the maximum width. */
+    /* These areas use 86% of the browser window
+       until they reach the maximum width. */
+
     nav, main, .intro {
       width: 86%;
       max-width: var(--page-width);
@@ -76,26 +73,17 @@
     }
 
 
-    /* Flex places items side by side. The phone rules below stack the introduction. */
-    nav, .intro {
+    /* =====================================================
+       NAVIGATION MENU
+       ===================================================== */
+
+    nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-    }
-
-
-    /* Menu | The first padding number controls vertical space, the second horizontal space. */
-    nav {
       padding: 18px 0;
       border-bottom: 1px solid #ffffff50;
       font-size: 15px;
-    }
-
-
-    /* Links | Hover means the mouse pointer is over the link. */
-    a {
-      color: inherit;
-      text-underline-offset: 4px;
     }
 
     nav a {
@@ -103,23 +91,55 @@
       margin-left: 28px;
     }
 
+
+    /* =====================================================
+       LINKS
+       ===================================================== */
+
+    a {
+      color: inherit;
+      text-underline-offset: 4px;
+    }
+
+    /* Hover means the mouse pointer is over the link. */
+
     a:hover, summary:hover {
       text-decoration: underline;
     }
 
 
-    /* Portrait | Adjust the frame in the main settings above. */
+    /* =====================================================
+       PROFILE PHOTOGRAPH
+       ===================================================== */
+
+    /* The photograph floats on the right, allowing the
+       biography to wrap around it and continue underneath.
+
+       Change "right" to "left" to reverse its position.
+
+       Photograph size and border colour can be adjusted
+       in the main settings at the beginning of the file. */
+
     figure {
+      float: right;
       width: var(--portrait-width);
       max-width: 100%;
-      margin: 0;
+
+      /* Margins in order: top, right, bottom, left.
+         The 35px creates space between the text and photo.
+         The 20px creates space underneath the photo. */
+
+      margin: 0 0 20px 35px;
+
       padding: var(--portrait-gap);
       border: var(--portrait-border) solid var(--frame);
       background-color: var(--pink);
     }
 
 
-    /* Keep height on auto to preserve the proportions of the photograph. */
+    /* Keep height on auto to preserve the natural
+       proportions of the photograph. */
+
     figure img {
       width: 100%;
       height: auto;
@@ -127,56 +147,49 @@
     }
 
 
-    /* Profile | 60px above and below the introduction. */
+    /* =====================================================
+       INTRODUCTION AND BIOGRAPHY
+       ===================================================== */
+
+    /* 60px creates space above and below the introduction.
+       flow-root keeps the photograph contained within
+       the introduction section. */
+
     .intro {
+      display: flow-root;
       padding: 60px 0;
       border-bottom: 1px solid #103f3655;
     }
 
 
-    /* Share of the row used by the biography. Leave room for the photograph. */
+    /* The biography can occupy the entire width of the
+       page once the text reaches the bottom of the photo. */
+
     .intro div {
-      width: 68%;
-    }
-
-    small, summary {
-      font: bold 12px Arial;
-      letter-spacing: 1.6px;
-      text-transform: uppercase;
+      width: 100%;
     }
 
 
-    /* Headings | clamp sets the minimum, flexible size and maximum for your name. */
-    h1, h2 {
-      font: normal clamp(48px,5.6vw,74px)/1.08 Georgia;
-      margin: 16px 0;
-      letter-spacing: -.045em;
-    }
+    /* Biography font and spacing.
+       1.53 controls the distance between lines.
+       18px controls the space around each paragraph. */
 
-
-    /* Section headings use their own size instead of the flexible one above. */
-    h2 {
-      font-size: var(--heading-size);
-      margin: 0 0 25px;
-    }
-
-    h1 {
-      margin-top: 0;
-    }
-
-
-    /* Biography | 1.53 controls the distance between lines. Georgia is the typeface. */
     .intro p {
       font: var(--bio-size)/1.53 Georgia;
       margin: 18px 0;
     }
+
+
+    /* Colour of the underlining beneath affiliations. */
 
     .intro a {
       text-decoration-color: #975477;
     }
 
 
-    /* Contact links | gap sets spacing between rows, then between links. */
+    /* Contact links underneath the biography.
+       Gap controls the space between links. */
+
     aside {
       display: flex;
       flex-wrap: wrap;
@@ -185,13 +198,51 @@
     }
 
 
-    /* Sections | Change 48px to adjust the space above each heading. */
+    /* =====================================================
+       NAME AND SECTION HEADINGS
+       ===================================================== */
+
+    /* The size of your name changes automatically
+       according to the size of the browser window.
+
+       48px = minimum size
+       5.6vw = flexible size
+       74px = maximum size */
+
+    h1, h2 {
+      font: normal clamp(48px, 5.6vw, 74px)/1.08 Georgia;
+      margin: 16px 0;
+      letter-spacing: -.045em;
+    }
+
+    h1 {
+      margin-top: 0;
+    }
+
+
+    /* Section headings, e.g. Publications and Teaching.
+       Adjust their size in the main settings above. */
+
+    h2 {
+      font-size: var(--heading-size);
+      margin: 0 0 25px;
+    }
+
+
+    /* =====================================================
+       SECTIONS AND INDIVIDUAL ENTRIES
+       ===================================================== */
+
+    /* Change 48px to adjust the space above each section. */
+
     section {
       padding: 48px 0 0;
     }
 
 
-    /* Entries | Each paper, talk or activity has a thin dividing line. */
+    /* Each paper, talk or activity has a thin dividing line.
+       Change 23px to adjust the space around each entry. */
+
     article {
       padding: 23px 0;
       border-top: 1px solid #103f3640;
@@ -202,27 +253,54 @@
     }
 
 
-    /* Publication and manuscript citation text. */
+    /* =====================================================
+       PUBLICATIONS AND PHD THESIS
+       ===================================================== */
+
+    /* Font size of publication and manuscript citations. */
+
     #research article, #progress article {
       font-size: 15px;
     }
 
 
-    /* Apply this style only to publication and PhD thesis titles */
-#research article p:first-child > a:first-child,
-#thesis article p:first-child > a:first-child {
-    font: 25px/1.25 Georgia;
-    display: block;
-    text-decoration: none;
-    margin-bottom: 8px;
-}
+    /* Apply the larger Georgia font only to publication
+       and PhD thesis titles. */
 
-    article p:first-child > a:first-child:hover {
+    #research article p:first-child > a:first-child,
+    #thesis article p:first-child > a:first-child {
+      font: 25px/1.25 Georgia;
+      display: block;
+      text-decoration: none;
+      margin-bottom: 8px;
+    }
+
+
+    /* Underline publication titles when the mouse
+       moves over them. */
+
+    #research article p:first-child > a:first-child:hover,
+    #thesis article p:first-child > a:first-child:hover {
       text-decoration: underline;
     }
 
 
-    /* Abstract label | The pointer cursor tells visitors they can click. */
+    /* =====================================================
+       EXPANDABLE ABSTRACTS
+       ===================================================== */
+
+    /* Appearance of the word ABSTRACT. */
+
+    small, summary {
+      font: bold 12px Arial;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+
+
+    /* The pointer cursor tells visitors they can click.
+       Change the colour below to adjust the abstract label. */
+
     summary {
       cursor: pointer;
       color: #884235;
@@ -230,25 +308,41 @@
     }
 
 
-    /* Abstract text | max-width limits the length of each line. */
+    /* Appearance of the abstract once it is opened.
+       max-width limits the length of each line. */
+
     details p {
       max-width: 760px;
       font: 18px/1.6 Georgia;
     }
 
 
-    /* The final section (currently Activities) has a narrower reading width. */
+    /* =====================================================
+       ACTIVITIES
+       ===================================================== */
+
+    /* The final section has a narrower reading width. */
+
     main section:last-of-type {
       max-width: 750px;
     }
 
-    /* ===== PHONE AND TABLET LAYOUT =====
-       At 850px or narrower these rules override the desktop settings.
-       The photo sits above the text and uses 68% of the available width.
-       Change 270px below to adjust its maximum size on small screens. */
+
+    /* =====================================================
+       PHONE AND TABLET LAYOUT
+       ===================================================== */
+
+    /* At 850px or narrower, these settings override
+       the desktop settings.
+
+       The photograph moves above the biography and
+       becomes centred on the screen. */
+
     @media (max-width: 850px) {
+
       .intro {
         display: block;
+        padding: 36px 0;
       }
 
       .intro div {
@@ -256,15 +350,19 @@
         padding: 36px 0 0;
       }
 
+
+      /* Photograph size and position on phones.
+         Change 270px to adjust its maximum width. */
+
       figure {
+        float: none;
         width: 68%;
         max-width: 270px;
         margin: auto;
       }
 
-      .intro {
-        padding: 36px 0;
-      }
+
+      /* Navigation menu on smaller screens. */
 
       nav a {
         margin: 0 10px 0 0;
@@ -276,26 +374,41 @@
         font-size: 14px;
       }
 
+
+      /* Biography font on smaller screens. */
+
       .intro p {
         font-size: var(--bio-size);
       }
+
+
+      /* Section headings on smaller screens. */
 
       h2 {
         font-size: 35px;
       }
 
     }
+
   </style>
 </head>
 
+
 <body>
 
-  <!-- ===== MENU | Navigation and CV =====
-       href is the destination. Text between <a> and </a> is the label.
-       A destination beginning with # jumps to the matching id on this page.
-       For example, add <a href="#progress">Work in progress</a> inside
-       the menu below to give your manuscripts their own shortcut.
-       If you replace cv.pdf under the same address, the link can stay. -->
+  <!-- =====================================================
+       MENU | Navigation and CV
+       =====================================================
+
+       href is the destination.
+       Text between <a> and </a> is the visible label.
+
+       A destination beginning with # jumps to the
+       corresponding section of this page.
+
+       If you replace cv.pdf under the same address,
+       the link can stay unchanged.
+  -->
 
   <header>
     <nav>
@@ -309,14 +422,32 @@
     </nav>
   </header>
 
-  <!-- ===== PROFILE | Photograph and biography ===== -->
+
+  <!-- =====================================================
+       PROFILE | Photograph and biography
+       ===================================================== -->
 
   <div class="intro" id="about">
-    <!-- Keep meC.JPG beside index.html. Match capital letters exactly. -->
+
+
+    <!-- PROFILE PHOTOGRAPH
+
+         Keep meC.JPG in the same folder as index.html.
+         Match capital letters exactly.
+
+         To change the photograph, replace meC.JPG
+         with the filename of your new photograph.
+    -->
+
     <figure>
       <img src="meC.JPG" alt="Margherita Harris">
     </figure>
+
+
+    <!-- NAME AND ACADEMIC AFFILIATIONS -->
+
     <div>
+
       <h1>Margherita Harris</h1>
 
       <p>
@@ -332,6 +463,9 @@
         at the LSE, where I completed my PhD in Philosophy.
       </p>
 
+
+      <!-- RESEARCH INTERESTS -->
+
       <p>
         My research lies at the intersection of philosophy of science, epistemology, and
         philosophy of statistics, with a particular focus on foundational questions
@@ -340,23 +474,31 @@
         context of climate science, with a particular emphasis on scientific modelling and
         robustness analysis.
       </p>
-      <!-- Change the email twice, after mailto: and in the visible label. -->
+
+
+      <!-- RESEARCH AND CONTACT LINKS
+
+           If you change your email address, remember to
+           change it twice, both after mailto: and in the
+           visible text.
+      -->
+
       <aside>
         <a href="#research">Explore my research ↓</a>
         <a href="mailto:m.harris2@lse.ac.uk">m.harris2@lse.ac.uk ↗</a>
       </aside>
+
     </div>
+
   </div>
 
-  <main>
 
-    <!-- ===== PAPERS | Publications =====
-         To add a publication, copy one complete <article> through </article>.
-         Paste it just below the heading for newest first. Change the title,
-         href address, citation and abstract. Keep <i> around italic text.
-         The browser opens and closes <details> when someone clicks <summary>.
-         Add open to the opening tag, as in <details open>, to start expanded.
-         If there is no abstract, remove the entire details block. -->
+  <!-- =====================================================
+       MAIN CONTENT OF THE WEBSITE
+       ===================================================== -->
+
+  <main>
+    <!-- ===== PAPERS | Publications =====-->
 
     <section id="research">
       <h2>Publications</h2>
